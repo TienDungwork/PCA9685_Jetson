@@ -1,0 +1,388 @@
+<!doctype html>
+<html>
+    <head>
+        <title>jp6/cu126/: onnxruntime-gpu-1.24.0 metadata and description</title>
+        <link rel="icon" type="image/x-icon" href="https://pypi.jetson-ai-lab.io/+static-5.0.1/favicon.ico" />
+
+    <link rel="stylesheet" type="text/css" href="https://pypi.jetson-ai-lab.io/+static-5.0.1/style.css" />
+
+
+
+    <script src="https://pypi.jetson-ai-lab.io/+static-5.0.1/jquery-3.6.0.min.js"></script>
+
+    <script src="https://pypi.jetson-ai-lab.io/+static-5.0.1/common.js"></script>
+
+    <script src="https://pypi.jetson-ai-lab.io/+static-5.0.1/search.js"></script>
+
+
+    </head>
+    <body>
+        <div class="header">
+    <form method="get" id="search" action="https://pypi.jetson-ai-lab.io/+search">
+    <h1><a href="https://pypi.jetson-ai-lab.io/">devpi</a></h1>
+    <input type="text" size="60" name="query" autofocus />
+    <input type="submit" value="Search" />
+    <span class="help">
+        <a href="https://pypi.jetson-ai-lab.io/+searchhelp">How to<br /> search?</a>
+    </span>
+    <div class="query_doc inline" style="display: none">
+        <span class="help">
+            <a href="#">Close help</a>
+        </span>
+        <p>No search available, because the 'Null' indexer backend is in use.</p>
+    </div>
+</form>
+    <div id="navigation">
+        <span>
+    <a href="https://pypi.jetson-ai-lab.io/">devpi</a>
+</span>
+<span>
+    <a href="https://pypi.jetson-ai-lab.io/jp6">jp6</a>
+</span>
+<span>
+    <a href="https://pypi.jetson-ai-lab.io/jp6/cu126">cu126</a>
+</span>
+<span>
+    <a href="https://pypi.jetson-ai-lab.io/jp6/cu126/onnxruntime-gpu">onnxruntime-gpu</a>
+</span>
+<span>
+    <a href="https://pypi.jetson-ai-lab.io/jp6/cu126/onnxruntime-gpu/1.24.0">1.24.0</a>
+</span>
+        <a class="statusbadge ok"
+   href="https://pypi.jetson-ai-lab.io/+status">
+    ok
+</a>
+    </div>
+    
+    
+</div>
+        <div id="content">
+        <h1>jp6/cu126/: onnxruntime-gpu-1.24.0 metadata and description</h1>
+
+        <p class="projectnavigation">
+            <span><a href="https://onnxruntime.ai">Homepage</a></span>
+            <span><a href="https://pypi.jetson-ai-lab.io/jp6/cu126/+simple/onnxruntime-gpu">Simple index</a></span>
+        </p>
+        <p id="summary">ONNX Runtime is a runtime accelerator for Machine Learning models</p>
+
+        <table class="projectinfos">
+            <tr class="author">
+                <td class="key">author</td>
+                <td class="value">Microsoft Corporation</td>
+            </tr>
+            <tr class="author_email">
+                <td class="key">author_email</td>
+                <td class="value">onnxruntime@microsoft.com</td>
+            </tr>
+            <tr class="classifiers is_list">
+                <td class="key">classifiers</td>
+                <td class="value"><ul>
+  <li>Development Status :: 5 - Production/Stable</li>
+  <li>Intended Audience :: Developers</li>
+  <li>License :: OSI Approved :: MIT License</li>
+  <li>Operating System :: POSIX :: Linux</li>
+  <li>Operating System :: Microsoft :: Windows</li>
+  <li>Operating System :: MacOS</li>
+  <li>Topic :: Scientific/Engineering</li>
+  <li>Topic :: Scientific/Engineering :: Mathematics</li>
+  <li>Topic :: Scientific/Engineering :: Artificial Intelligence</li>
+  <li>Topic :: Software Development</li>
+  <li>Topic :: Software Development :: Libraries</li>
+  <li>Topic :: Software Development :: Libraries :: Python Modules</li>
+  <li>Programming Language :: Python</li>
+  <li>Programming Language :: Python :: 3 :: Only</li>
+  <li>Programming Language :: Python :: 3.11</li>
+  <li>Programming Language :: Python :: 3.12</li>
+  <li>Programming Language :: Python :: 3.13</li>
+  <li>Programming Language :: Python :: 3.14</li>
+</ul></td>
+            </tr>
+            <tr class="download_url">
+                <td class="key">download_url</td>
+                <td class="value">https://github.com/microsoft/onnxruntime/tags</td>
+            </tr>
+            <tr class="dynamic is_list">
+                <td class="key">dynamic</td>
+                <td class="value"><ul>
+  <li>author</li>
+  <li>author-email</li>
+  <li>classifier</li>
+  <li>description</li>
+  <li>download-url</li>
+  <li>home-page</li>
+  <li>keywords</li>
+  <li>license</li>
+  <li>provides-extra</li>
+  <li>requires-dist</li>
+  <li>requires-python</li>
+  <li>summary</li>
+</ul></td>
+            </tr>
+            <tr class="keywords">
+                <td class="key">keywords</td>
+                <td class="value">onnx machine learning</td>
+            </tr>
+            <tr class="license">
+                <td class="key">license</td>
+                <td class="value">MIT License</td>
+            </tr>
+            <tr class="metadata_version">
+                <td class="key">metadata_version</td>
+                <td class="value">2.4</td>
+            </tr>
+            <tr class="provides_extras is_list">
+                <td class="key">provides_extras</td>
+                <td class="value"><ul>
+  <li>cuda</li>
+  <li>cudnn</li>
+</ul></td>
+            </tr>
+            <tr class="requires_dist is_list">
+                <td class="key">requires_dist</td>
+                <td class="value"><ul>
+  <li>flatbuffers</li>
+  <li>numpy&gt;=1.21.6</li>
+  <li>packaging</li>
+  <li>protobuf</li>
+  <li>sympy</li>
+  <li>nvidia-cuda-nvrtc-cu12~=12.0; extra == &quot;cuda&quot;</li>
+  <li>nvidia-cuda-runtime-cu12~=12.0; extra == &quot;cuda&quot;</li>
+  <li>nvidia-cufft-cu12~=11.0; extra == &quot;cuda&quot;</li>
+  <li>nvidia-curand-cu12~=10.0; extra == &quot;cuda&quot;</li>
+  <li>nvidia-cudnn-cu12~=9.0; extra == &quot;cudnn&quot;</li>
+</ul></td>
+            </tr>
+            <tr class="requires_python">
+                <td class="key">requires_python</td>
+                <td class="value">&gt;=3.10</td>
+            </tr>
+        </table>
+
+        <p class="infonote">
+            Because this project isn't in the <code>mirror_whitelist</code>,
+            no releases from <strong>root/pypi</strong> are included.
+        </p>
+
+        <table class="files">
+            <thead>
+                <tr>
+                    <th>File</th>
+                    <th class="toxresults">Tox results</th>
+                    <th>History</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <tr>
+                    <td title="sha256=d980b934b9a29c1a9d6f39751edd7662b69fadd75556a10ff363773a58ce0950">
+                        <a href="https://pypi.jetson-ai-lab.io/jp6/cu126/+f/d98/0b934b9a29c1a/onnxruntime_gpu-1.24.0-cp310-cp310-linux_aarch64.whl#sha256=d980b934b9a29c1a9d6f39751edd7662b69fadd75556a10ff363773a58ce0950">onnxruntime_gpu-1.24.0-cp310-cp310-linux_aarch64.whl</a>
+                        <dl>
+                            
+                                <dt>Size</dt>
+                                <dd>70 MB</dd>
+                            
+                            
+                                <dt>Type</dt>
+                                <dd>Python Wheel</dd>
+                            
+                            
+                                <dt>Python</dt>
+                                <dd>3.10</dd>
+                            
+                        </dl>
+                    </td>
+                    <td class="toxresults">
+                        
+                    </td>
+                    <td>
+                        <ul class="file_history">
+                            <li>
+                                Uploaded
+                                
+                                
+                                    to
+                                    <a href="https://pypi.jetson-ai-lab.io/jp6/cu129">
+                                        jp6/cu129
+                                    </a>
+                                
+                                
+                                    by jp6
+                                
+                                
+                                <span class="timestamp">2026-04-24 16:09:48</span>
+                            </li>
+                            <li>
+                                Pushed
+                                
+                                    from
+                                    <a href="https://pypi.jetson-ai-lab.io/jp6/cu129">
+                                        jp6/cu129
+                                    </a>
+                                
+                                
+                                    to
+                                    <a href="https://pypi.jetson-ai-lab.io/jp6/cu126">
+                                        jp6/cu126
+                                    </a>
+                                
+                                
+                                    by jp6
+                                
+                                
+                                <span class="timestamp">2026-05-19 07:54:05</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        
+
+        <div id="description"><p>ONNX Runtime is a performance-focused scoring engine for Open Neural Network Exchange (ONNX) models.
+For more information on ONNX Runtime, please see <a href="https://aka.ms/onnxruntime/" rel="nofollow">aka.ms/onnxruntime</a> or the <a href="https://github.com/microsoft/onnxruntime/" rel="nofollow">Github project</a>.</p>
+<section id="changes">
+<h2>Changes</h2>
+<section id="section-1">
+<h3>1.24.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.24.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.24.0</a></p>
+</section>
+<section id="section-2">
+<h3>1.23.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.23.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.23.0</a></p>
+</section>
+<section id="section-3">
+<h3>1.22.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.22.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.22.0</a></p>
+</section>
+<section id="section-4">
+<h3>1.21.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.21.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.21.0</a></p>
+</section>
+<section id="section-5">
+<h3>1.20.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.20.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.20.0</a></p>
+</section>
+<section id="section-6">
+<h3>1.19.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.19.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.19.0</a></p>
+</section>
+<section id="section-7">
+<h3>1.18.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.18.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.18.0</a></p>
+</section>
+<section id="section-8">
+<h3>1.17.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.17.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.17.0</a></p>
+</section>
+<section id="section-9">
+<h3>1.16.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.16.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.16.0</a></p>
+</section>
+<section id="section-10">
+<h3>1.15.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.15.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.15.0</a></p>
+</section>
+<section id="section-11">
+<h3>1.14.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.14.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.14.0</a></p>
+</section>
+<section id="section-12">
+<h3>1.13.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.13.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.13.0</a></p>
+</section>
+<section id="section-13">
+<h3>1.12.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.12.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.12.0</a></p>
+</section>
+<section id="section-14">
+<h3>1.11.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.11.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.11.0</a></p>
+</section>
+<section id="section-15">
+<h3>1.10.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.10.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.10.0</a></p>
+</section>
+<section id="section-16">
+<h3>1.9.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.9.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.9.0</a></p>
+</section>
+<section id="section-17">
+<h3>1.8.2</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.8.2" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.8.2</a></p>
+</section>
+<section id="section-18">
+<h3>1.8.1</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.8.1" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.8.1</a></p>
+</section>
+<section id="section-19">
+<h3>1.8.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.8.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.8.0</a></p>
+</section>
+<section id="section-20">
+<h3>1.7.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.7.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.7.0</a></p>
+</section>
+<section id="section-21">
+<h3>1.6.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.6.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.6.0</a></p>
+</section>
+<section id="section-22">
+<h3>1.5.3</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.5.3" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.5.3</a></p>
+</section>
+<section id="section-23">
+<h3>1.5.2</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.5.2" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.5.2</a></p>
+</section>
+<section id="section-24">
+<h3>1.5.1</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.5.1" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.5.1</a></p>
+</section>
+<section id="section-25">
+<h3>1.4.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.4.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.4.0</a></p>
+</section>
+<section id="section-26">
+<h3>1.3.1</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.3.1" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.3.1</a></p>
+</section>
+<section id="section-27">
+<h3>1.3.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.3.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.3.0</a></p>
+</section>
+<section id="section-28">
+<h3>1.2.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.2.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.2.0</a></p>
+</section>
+<section id="section-29">
+<h3>1.1.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.1.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.1.0</a></p>
+</section>
+<section id="section-30">
+<h3>1.0.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v1.0.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v1.0.0</a></p>
+</section>
+<section id="section-31">
+<h3>0.5.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v0.5.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v0.5.0</a></p>
+</section>
+<section id="section-32">
+<h3>0.4.0</h3>
+<p>Release Notes : <a href="https://github.com/Microsoft/onnxruntime/releases/tag/v0.4.0" rel="nofollow">https://github.com/Microsoft/onnxruntime/releases/tag/v0.4.0</a></p>
+</section>
+</section>
+</div>
+        </div>
+        <footer>
+    
+    <ul class="footer-versions">
+    <li>devpi-constrained-2.0.1</li>
+    <li>devpi-findlinks-3.0.1</li>
+    <li>devpi-server-6.17.0</li>
+    <li>devpi-slack-0.1.4</li>
+    <li>devpi-web-5.0.1</li>
+</ul>
+</footer>
+    </body>
+</html>

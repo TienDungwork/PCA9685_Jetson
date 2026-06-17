@@ -1,0 +1,58 @@
+{
+  "CH_0": {
+    "start_angle": 92.0,
+    "done_angle": 142.0,
+    "min_angle": 92.0,
+    "max_angle": 142.0,
+    "enabled": true,
+    "updated_at": "2026-06-15T14:07:50.563112+00:00"
+  },
+  "tay g\u1eafp": {
+    "start_angle": 70.0,
+    "done_angle": 160.0,
+    "min_angle": 70.0,
+    "max_angle": 160.0,
+    "enabled": true,
+    "updated_at": "2026-06-12T06:41:21.020949+00:00"
+  },
+  "CH_3": {
+    "start_angle": 25.0,
+    "done_angle": 125.0,
+    "min_angle": 25.0,
+    "max_angle": 125.0,
+    "enabled": false,
+    "updated_at": "2026-06-16T13:21:23.129503+00:00"
+  },
+  "CH_1": {
+    "start_angle": 49.0,
+    "done_angle": 115.0,
+    "min_angle": 49.0,
+    "max_angle": 115.0,
+    "enabled": false,
+    "updated_at": "2026-06-16T11:46:45.896726+00:00"
+  },
+  "CH_2": {
+    "start_angle": 0.0,
+    "done_angle": 80.0,
+    "min_angle": 0.0,
+    "max_angle": 80.0,
+    "enabled": true,
+    "updated_at": "2026-06-15T15:27:04.281947+00:00"
+  },
+  "CH_4": {
+    "start_angle": 81.0,
+    "done_angle": 112.0,
+    "min_angle": 81.0,
+    "max_angle": 112.0,
+    "enabled": false,
+    "updated_at": "2026-06-16T11:47:05.548430+00:00"
+  },
+  "CH_5": {
+    "start_angle": 89.0,
+    "done_angle": 149.0,
+    "min_angle": 89.0,
+    "max_angle": 149.0,
+    "enabled": false,
+    "updated_at": "2026-06-16T11:48:10.441704+00:00"
+  }
+}

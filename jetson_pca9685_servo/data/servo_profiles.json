@@ -1,0 +1,274 @@
+{
+  "poses": {
+    "test": {
+      "angles": {
+        "CH_0": 92.0,
+        "CH_1": 4.0,
+        "CH_2": 87.0,
+        "CH_3": 115.0,
+        "CH_4": 140.0,
+        "CH_5": 119.0
+      },
+      "metadata": {
+        "source": "web-ui"
+      },
+      "created_at": "2026-06-13T10:35:53.891855+00:00",
+      "updated_at": "2026-06-13T10:35:53.891855+00:00"
+    },
+    "start_pose": {
+      "angles": {
+        "CH_0": 92.0,
+        "CH_1": 49.0,
+        "CH_2": 23.0,
+        "CH_3": 97.0,
+        "CH_4": 101.0,
+        "CH_5": 80.0
+      },
+      "metadata": {
+        "source": "web-ui"
+      },
+      "created_at": "2026-06-15T14:11:19.342005+00:00",
+      "updated_at": "2026-06-15T14:11:19.342005+00:00"
+    },
+    "pre_stop_pose": {
+      "angles": {
+        "CH_0": 125.0,
+        "CH_1": 105.0,
+        "CH_2": 23.0,
+        "CH_3": 105.0,
+        "CH_4": 101.0,
+        "CH_5": 127.0
+      },
+      "metadata": {
+        "source": "web-ui"
+      },
+      "created_at": "2026-06-15T14:12:31.457137+00:00",
+      "updated_at": "2026-06-15T14:12:31.457137+00:00"
+    },
+    "gapdo": {
+      "angles": {
+        "CH_0": 92.0,
+        "CH_1": 126.0,
+        "CH_2": 51.0,
+        "CH_3": 20.0,
+        "CH_4": 109.0,
+        "CH_5": 153.0
+      },
+      "metadata": {
+        "source": "web-ui"
+      },
+      "created_at": "2026-06-16T11:48:44.100338+00:00",
+      "updated_at": "2026-06-16T11:48:44.100338+00:00"
+    },
+    "bottle": {
+      "angles": {
+        "CH_0": 107.0,
+        "CH_1": 142.0,
+        "CH_2": 59.0,
+        "CH_3": 20.0,
+        "CH_4": 120.0,
+        "CH_5": 112.0
+      },
+      "metadata": {
+        "source": "web-ui"
+      },
+      "created_at": "2026-06-17T03:20:09.773849+00:00",
+      "updated_at": "2026-06-17T03:20:09.773849+00:00"
+    },
+    "thado": {
+      "angles": {
+        "CH_0": 133.0,
+        "CH_1": 131.0,
+        "CH_2": 67.0,
+        "CH_3": 39.0,
+        "CH_4": 120.0,
+        "CH_5": 113.0
+      },
+      "metadata": {
+        "source": "web-ui"
+      },
+      "created_at": "2026-06-17T08:55:19.297137+00:00",
+      "updated_at": "2026-06-17T08:55:19.297137+00:00"
+    },
+    "chuot": {
+      "angles": {
+        "CH_0": 92.0,
+        "CH_1": 131.0,
+        "CH_2": 48.0,
+        "CH_3": 93.0,
+        "CH_4": 168.0,
+        "CH_5": 102.0
+      },
+      "metadata": {
+        "source": "web-ui"
+      },
+      "created_at": "2026-06-17T09:12:43.937150+00:00",
+      "updated_at": "2026-06-17T09:12:43.937150+00:00"
+    }
+  },
+  "calibrations": {
+    "CH_0": {
+      "min_angle": 92.0,
+      "max_angle": 142.0,
+      "enabled": true,
+      "notes": "auto-synced from layout (enabled=True)",
+      "updated_at": "2026-06-15T14:07:50.564229+00:00"
+    },
+    "tay g\u1eafp": {
+      "min_angle": 70.0,
+      "max_angle": 160.0,
+      "enabled": true,
+      "notes": "seeded from existing layouts",
+      "updated_at": "2026-06-13T10:41:40.608724+00:00"
+    },
+    "CH_3": {
+      "min_angle": 25.0,
+      "max_angle": 125.0,
+      "enabled": false,
+      "notes": "auto-synced from layout",
+      "updated_at": "2026-06-16T13:21:23.130348+00:00"
+    },
+    "CH_1": {
+      "min_angle": 49.0,
+      "max_angle": 115.0,
+      "enabled": false,
+      "notes": "auto-synced from layout (enabled=False)",
+      "updated_at": "2026-06-16T11:46:45.898071+00:00"
+    },
+    "CH_2": {
+      "min_angle": 0.0,
+      "max_angle": 80.0,
+      "enabled": true,
+      "notes": "auto-synced from layout (enabled=True)",
+      "updated_at": "2026-06-15T15:27:04.283150+00:00"
+    },
+    "CH_4": {
+      "min_angle": 81.0,
+      "max_angle": 112.0,
+      "enabled": false,
+      "notes": "auto-synced from layout (enabled=False)",
+      "updated_at": "2026-06-16T11:47:05.549344+00:00"
+    },
+    "CH_5": {
+      "min_angle": 89.0,
+      "max_angle": 149.0,
+      "enabled": false,
+      "notes": "auto-synced from layout (enabled=False)",
+      "updated_at": "2026-06-16T11:48:10.442558+00:00"
+    }
+  },
+  "layouts": {
+    "CH_0": {
+      "start_angle": 92.0,
+      "done_angle": 142.0,
+      "min_angle": 92.0,
+      "max_angle": 142.0,
+      "enabled": true,
+      "updated_at": "2026-06-15T14:07:50.563112+00:00"
+    },
+    "tay g\u1eafp": {
+      "start_angle": 70.0,
+      "done_angle": 160.0,
+      "min_angle": 70.0,
+      "max_angle": 160.0,
+      "enabled": true,
+      "updated_at": "2026-06-12T06:41:21.020949+00:00"
+    },
+    "CH_3": {
+      "start_angle": 25.0,
+      "done_angle": 125.0,
+      "min_angle": 25.0,
+      "max_angle": 125.0,
+      "enabled": false,
+      "updated_at": "2026-06-16T13:21:23.129503+00:00"
+    },
+    "CH_1": {
+      "start_angle": 49.0,
+      "done_angle": 115.0,
+      "min_angle": 49.0,
+      "max_angle": 115.0,
+      "enabled": false,
+      "updated_at": "2026-06-16T11:46:45.896726+00:00"
+    },
+    "CH_2": {
+      "start_angle": 0.0,
+      "done_angle": 80.0,
+      "min_angle": 0.0,
+      "max_angle": 80.0,
+      "enabled": true,
+      "updated_at": "2026-06-15T15:27:04.281947+00:00"
+    },
+    "CH_4": {
+      "start_angle": 81.0,
+      "done_angle": 112.0,
+      "min_angle": 81.0,
+      "max_angle": 112.0,
+      "enabled": false,
+      "updated_at": "2026-06-16T11:47:05.548430+00:00"
+    },
+    "CH_5": {
+      "start_angle": 89.0,
+      "done_angle": 149.0,
+      "min_angle": 89.0,
+      "max_angle": 149.0,
+      "enabled": false,
+      "updated_at": "2026-06-16T11:48:10.441704+00:00"
+    }
+  },
+  "settings": {
+    "default_move_speed_dps": 50.0,
+    "startup_speed_dps": 30.0,
+    "startup_pose_name": "start_pose",
+    "pre_release_pose_name": "pre_stop_pose",
+    "startup_apply_on_boot": false,
+    "startup_max_delta_deg": 999.0,
+    "joint_speed_dps": {},
+    "joint_speed_profile": {},
+    "pose_sync_groups": {
+      "start_pose": [
+        [
+          "CH_1",
+          "CH_2"
+        ]
+      ]
+    },
+    "pose_sync_threaded": {
+      "start_pose": true
+    }
+  },
+  "runtime_pose": {
+    "joints": {
+      "CH_0": {
+        "angle": 92.0,
+        "released": false,
+        "source": "live"
+      },
+      "CH_1": {
+        "angle": 49.0,
+        "released": false,
+        "source": "live"
+      },
+      "CH_2": {
+        "angle": 23.0,
+        "released": false,
+        "source": "live"
+      },
+      "CH_3": {
+        "angle": 97.0,
+        "released": false,
+        "source": "live"
+      },
+      "CH_4": {
+        "angle": 101.0,
+        "released": false,
+        "source": "live"
+      },
+      "CH_5": {
+        "angle": 80.0,
+        "released": false,
+        "source": "live"
+      }
+    },
+    "updated_at": "2026-06-17T09:35:02.076828+00:00"
+  }
+}

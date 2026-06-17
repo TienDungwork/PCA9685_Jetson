@@ -1,0 +1,110 @@
+control:
+  rate_hz: 25.0
+  smooth_alpha: 0.08
+  min_kpt_score: 0.45
+  hand_kpt_score: 0.30
+  camera_index: 1
+  queue_size: 2
+  camera_width: 640
+  camera_height: 480
+  # side = cam đặt bên hông robot, nhìn ngang tay (tay song song màn hình).
+  # Đứng nghiêng: lộ vai phải về phía camera, mặt quay sang trái khung hình.
+  camera_view: side
+  # Xoay khung nếu cam gắn lật: 0 | 90 | 180 | 270 (theo chiều kim đồng hồ).
+  camera_rotate: 0
+
+# Jetson Orin: rtmw-m + rtmdet-nano. FP16 autocast only for detector; pose stays FP32.
+inference:
+  pose_variant: rtmw-m
+  det_variant: rtmdet-nano
+  det_interval: 5
+  bbox_thr: 0.3      # tăng 0.5–0.6 nếu false positive (nhầm robot là người)
+  nms_thr: 0.3
+  use_fp16: true
+  cudnn_benchmark: true
+
+deadzone:
+  window_s: 2.0
+  threshold_deg: 15.0
+  per_signal:
+    shoulder_angle:
+      window_s: 2.0
+      threshold_deg: 12.0
+    elbow_angle:
+      window_s: 1.0
+      threshold_deg: 6.0
+    wrist_angle:
+      window_s: 1.0
+      threshold_deg: 6.0
+    hand_rotation:
+      window_s: 0.4
+      threshold_deg: 1.5
+
+gripper:
+  full_stroke: true
+  angle_closed: 149.0
+  angle_open: 89.0
+  curl_closed: 0.62
+  curl_open: 0.68
+  # Closed/open from thumb MCP ↔ pinky MCP distance / forearm length.
+  thumb_pinky_closed: 0.42
+  thumb_pinky_open: 0.62
+  thumb_closed_max: 105.0
+  thumb_open_min: 110.0
+
+joint_labels:
+  CH_0: Base
+  CH_1: Vai
+  CH_2: Khuỷu
+  CH_3: Gập cổ tay
+  CH_4: Xoay cổ tay
+  CH_5: Kẹp
+
+joint_axis:
+  CH_0: {sign: 1.0, gain: 1.0}
+  CH_1: {sign: 1.0, gain: 1.0}
+  CH_2: {sign: 1.0, gain: 1.0}
+  CH_3: {sign: 1.0, gain: 1.2}
+  CH_4: {sign: 1.0, gain: 2.8}
+  CH_5: {sign: 1.0, gain: 1.0}
+
+pose_to_servo:
+  CH_0:
+    mode: upper_arm_yaw
+    input_min: -90.0
+    input_max: 90.0
+    absolute: true
+  CH_1:
+    mode: angle
+    source: shoulder_angle
+    input_min: 0.0
+    input_max: 160.0
+    invert: false
+    absolute: true
+  CH_2:
+    mode: angle
+    source: elbow_angle
+    input_min: 40.0
+    input_max: 160.0
+    invert: false
+    absolute: true
+  CH_3:
+    mode: angle
+    source: wrist_angle
+    input_min: 60.0
+    input_max: 160.0
+    invert: true
+    absolute: true
+  CH_4:
+    mode: hand_rotation
+    input_min: -30.0
+    input_max: 30.0
+    absolute: true
+  CH_5:
+    mode: gripper_binary
+
+paths:
+  mmpose_root: docs/pose/_____duymmpose
+  weights_dir: resources/weights
+
+use_preset_robot_zero: false

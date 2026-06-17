@@ -1,0 +1,25 @@
+links:
+  pedestal: 0.2
+  upper_arm: 0.28
+  forearm: 0.22
+  hand: 0.11
+  gripper: 0.08
+joints:
+  CH_0:
+    draw_at_start: 3.960000000000008
+    draw_at_done: 28.0
+  CH_1:
+    draw_at_start: 83.28
+    draw_at_done: 52.0
+  CH_2:
+    draw_at_start: 12.0
+    draw_at_done: -130.0
+  CH_3:
+    draw_at_start: 10.0
+    draw_at_done: -110.0
+  CH_4:
+    draw_at_start: -24.0
+    draw_at_done: 24.0
+  CH_5:
+    draw_at_start: 0.9
+    draw_at_done: 0.2

@@ -1,0 +1,110 @@
+{
+  "default_move_speed_dps": 15.0,
+  "startup_speed_dps": 10.0,
+  "startup_pose_name": "start_pose",
+  "pre_release_pose_name": "pre_stop_pose",
+  "startup_apply_on_boot": true,
+  "startup_max_delta_deg": 999.0,
+  "joint_speed_dps": {
+    "CH_0": 10.0,
+    "CH_1": 8.0,
+    "CH_2": 5.0,
+    "CH_3": 9.0,
+    "CH_4": 10.0,
+    "CH_5": 10.0
+  },
+  "joint_speed_profile": {
+    "CH_0": [
+      {
+        "from": 62.0,
+        "to": 85.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 85.0,
+        "to": 109.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 109.0,
+        "to": 132.0,
+        "speed_dps": 10.0
+      }
+    ],
+    "CH_1": [
+      {
+        "from": 40.0,
+        "to": 70.0,
+        "speed_dps": 10
+      },
+      {
+        "from": 70.0,
+        "to": 120.0,
+        "speed_dps": 10.0
+      }
+    ],
+    "CH_3": [
+      {
+        "from": 81.0,
+        "to": 95.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 95.0,
+        "to": 112.0,
+        "speed_dps": 9.0
+      }
+    ],
+    "CH_2": [
+      {
+        "from": 50.0,
+        "to": 83.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 83.0,
+        "to": 115.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 115.0,
+        "to": 148.0,
+        "speed_dps": 10.0
+      }
+    ],
+    "CH_4": [
+      {
+        "from": 85.0,
+        "to": 95.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 95.0,
+        "to": 105.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 105.0,
+        "to": 115.0,
+        "speed_dps": 10.0
+      }
+    ],
+    "CH_5": [
+      {
+        "from": 80.0,
+        "to": 93.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 93.0,
+        "to": 106.0,
+        "speed_dps": 10.0
+      },
+      {
+        "from": 106.0,
+        "to": 119.0,
+        "speed_dps": 10.0
+      }
+    ]
+  }
+}

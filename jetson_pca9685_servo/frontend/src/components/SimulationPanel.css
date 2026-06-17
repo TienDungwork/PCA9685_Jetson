@@ -1,0 +1,74 @@
+/* ============================================
+   SimulationPanel — Three.js 3D Robot View
+   ============================================ */
+
+.simulation-panel {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 140px);   /* fill below header + footer */
+  min-height: 500px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+.simulation-panel canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* lil-gui overrides to match app theme */
+.simulation-panel .lil-gui {
+  --background-color: rgba(15, 15, 35, 0.92);
+  --widget-color: rgba(79, 109, 245, 0.25);
+  --hover-color: rgba(79, 109, 245, 0.35);
+  --focus-color: rgba(79, 109, 245, 0.5);
+  --number-color: #7b93f7;
+  --string-color: #a78bfa;
+  --font-family: 'Inter', sans-serif;
+  --font-size: 11px;
+  --title-background-color: rgba(79, 109, 245, 0.15);
+  --title-text-color: #c7d2fe;
+  font-variant-numeric: tabular-nums;
+  position: absolute !important;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  border-radius: 12px !important;
+  border: 1px solid rgba(79, 109, 245, 0.2) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+}
+
+.simulation-panel .lil-gui .title {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Loading state */
+.simulation-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a2e;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  z-index: 5;
+}
+
+.simulation-loading .spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(79, 109, 245, 0.2);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 12px;
+}

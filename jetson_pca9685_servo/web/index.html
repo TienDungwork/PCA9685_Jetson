@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servo Control Panel</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; background: #f7f7f9; color: #222; }
+      h1 { margin-bottom: 6px; }
+      .muted { color: #666; margin-top: 0; }
+      .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      .card { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin: 12px 0; }
+      .joint-card { margin-bottom: 10px; }
+      label { font-size: 14px; color: #333; }
+      input[type="number"], input[type="text"], select, button { padding: 8px; font-size: 14px; }
+      input[type="range"] { width: 260px; }
+      button { cursor: pointer; border: 1px solid #888; background: #fff; border-radius: 6px; }
+      button.primary { background: #1967d2; border-color: #1967d2; color: white; }
+      pre { background: #111; color: #b8ffb8; padding: 10px; border-radius: 8px; overflow: auto; }
+      .grid { display: grid; gap: 10px; }
+      @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    </style>
+  </head>
+  <body>
+    <h1>Servo Control Panel</h1>
+    <p class="muted">Control joints, sweep range, and save test data.</p>
+
+    <div class="card">
+      <div class="row">
+        <button class="primary" id="refreshBtn">Refresh State</button>
+        <button id="releaseAllBtn">Release All</button>
+        <button id="saveCurrentPoseBtn">Save Current Pose</button>
+        <input id="poseNameInput" type="text" placeholder="pose name (e.g. pick_ready)" />
+      </div>
+      <div style="margin-top:8px">Backend: <strong id="backend">-</strong></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Joint Controls</h3>
+        <div id="jointsContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3>Saved Poses</h3>
+        <div class="row">
+          <select id="poseSelect"></select>
+          <button id="applyPoseBtn">Apply Pose</button>
+          <button id="deletePoseBtn">Delete Pose</button>
+        </div>
+        <p class="muted">Poses are stored in <code>data/servo_profiles.json</code>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Sweep / Calibration Test</h3>
+      <div class="row">
+        <label>Joint <select id="sweepJointSelect"></select></label>
+        <label>Start <input id="sweepStart" type="number" value="0" /></label>
+        <label>End <input id="sweepEnd" type="number" value="180" /></label>
+        <label>Step <input id="sweepStep" type="number" value="5" min="1" /></label>
+        <label>Hold(ms) <input id="sweepHold" type="number" value="200" min="0" /></label>
+        <button id="sweepBtn" class="primary">Run Sweep + Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Logs</h3>
+      <pre id="logs"></pre>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

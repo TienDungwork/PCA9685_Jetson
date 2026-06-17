@@ -1,0 +1,21 @@
+{
+  "poses": {},
+  "calibrations": {},
+  "layouts": {},
+  "settings": {
+    "default_move_speed_dps": 10.0,
+    "startup_speed_dps": 10.0,
+    "startup_pose_name": "",
+    "pre_release_pose_name": "",
+    "startup_apply_on_boot": false,
+    "startup_max_delta_deg": 10.0,
+    "joint_speed_dps": {},
+    "joint_speed_profile": {},
+    "pose_sync_groups": {},
+    "pose_sync_threaded": false
+  },
+  "runtime_pose": {
+    "joints": {},
+    "updated_at": "2026-06-15T14:27:25.990398+00:00"
+  }
+}

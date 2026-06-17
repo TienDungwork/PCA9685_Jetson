@@ -1,0 +1,34 @@
+# Preset arm poses — aligned with docs/jetson_pca9685_servo/data/profiles/
+movement:
+  default_move_speed_dps: 15.0
+  startup_speed_dps: 10.0
+  step_delay_ms: 0
+  seed_start_from_pre_stop: true
+
+ui:
+  start_pose_key: start_pose
+  pre_stop_pose_key: pre_stop_pose
+  start_button_label: "Start Pose"
+  pre_stop_button_label: "Pre Stop Pose"
+
+poses:
+  start_pose:
+    angles:
+      CH_0: 92.0
+      CH_1: 49.0
+      CH_2: 23.0
+      CH_3: 40.0
+      CH_4: 101.0
+      CH_5: 127.0
+    metadata:
+      type: startup
+  pre_stop_pose:
+    angles:
+      CH_0: 125.0
+      CH_1: 105.0
+      CH_2: 23.0
+      CH_3: 40.0
+      CH_4: 101.0
+      CH_5: 127.0
+    metadata:
+      type: pre-stop

@@ -1,0 +1,50 @@
+poses:
+  start_pose:
+    CH_0: 92
+    CH_1: 49
+    CH_2: 23
+    CH_3: 97
+    CH_4: 101
+    CH_5: 80
+  grab_pose:
+    CH_0: 92
+    CH_1: 126
+    CH_2: 51
+    CH_3: 20
+    CH_4: 109
+    CH_5: 153
+  bottle_pose:
+    CH_0: 107
+    CH_1: 147
+    CH_2: 59
+    CH_3: 20
+    CH_4: 120
+    CH_5: 80
+  mouse_pose:
+    CH_0: 92
+    CH_1: 131
+    CH_2: 48
+    CH_3: 93
+    CH_4: 168
+    CH_5: 80
+  thado:
+    CH_0: 133
+    CH_1: 134
+    CH_2: 67
+    CH_3: 39
+    CH_4: 120
+    CH_5: 80
+  thado_mouse_roi2:
+    CH_0: 133
+    CH_1: 150
+    CH_2: 67
+    CH_3: 39
+    CH_4: 120
+    CH_5: 80
+  pre_stop_pose:
+    CH_0: 125
+    CH_1: 105
+    CH_2: 23
+    CH_3: 97
+    CH_4: 118
+    CH_5: 127

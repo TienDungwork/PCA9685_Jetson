@@ -1,0 +1,29 @@
+objects:
+  bottle:
+    pose_name: pick_bottle_pregrasp
+    confidence_min: 0.45
+    step_delay_ms: 25
+    refine_targets:
+      CH_0: 92
+      CH_1: 104
+      CH_5: 40
+    grasp_sequence:
+      - CH_5: 20
+      - CH_2: 80
+  cup:
+    pose_name: pick_cup_pregrasp
+    confidence_min: 0.45
+    step_delay_ms: 25
+    refine_targets:
+      CH_0: 88
+      CH_1: 100
+      CH_5: 38
+    grasp_sequence:
+      - CH_5: 22
+      - CH_2: 82
+  mouse:
+    pose_name: mouse_pose
+    confidence_min: 0.45
+    step_delay_ms: 25
+    refine_targets: {}
+    grasp_sequence: []

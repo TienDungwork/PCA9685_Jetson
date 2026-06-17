@@ -1,0 +1,60 @@
+camera_index: 0
+# Logical Cam 0 / Cam 1 map to physical OpenCV indices on this Jetson.
+camera_map: [1, 2]
+yolo_model: "models/yolo11s.onnx"
+
+detector:
+  conf: 0.35
+  iou: 0.45
+  max_det: 50
+  dedupe_iou: 0.65
+
+request_timeout_s: 5.0
+frame_wait_timeout_s: 8.0
+object_map_file: "configs/object_map.yaml"
+roi_polygon_file: "configs/roi_polygon.yaml"
+roi_library_file: "configs/roi_library.yaml"
+roi_pose_map_file: "configs/roi_pose_map.yaml"
+voice_aliases_file: "configs/voice_aliases.yaml"
+
+direct_servo:
+  # PCA9685 I2C address (0x40 default)
+  i2c_address: "0x40"
+  # Jetson Orin Nano Super may not be auto-detected by Blinka yet.
+  blinka_force_board: "JETSON_ORIN_NANO"
+  jetson_model_name: "JETSON_ORIN_NANO"
+  # Pose name from local pose file that will be applied before closing CH_5
+  pick_pose_name: "bottle_pose"
+  release_pose_name: "thado"
+  pre_stop_pose_name: "pre_stop_pose"
+  # Local pose file (no backend API dependency)
+  pose_file: "configs/direct_poses.yaml"
+  # Delay between each joint command while applying pose
+  step_delay_ms: 0
+  # Default servo angular speed (deg/s) when no per-joint override exists
+  default_speed_dps: 80.0
+  # Execution order for arm joints when moving to pick pose (CH_5 is gripper and controlled separately)
+  pick_arm_joint_order: ["CH_3", "CH_2", "CH_1", "CH_4"]
+  # Optional motion groups: joints in same inner-list run at the same time, groups run in order.
+  # Current setup: (CH_1 + CH_3 + CH_2) -> (CH_4 + CH_0), then flow continues to gripper close.
+  pick_arm_motion_steps:
+    - ["CH_1", "CH_3", "CH_2", "CH_0", "CH_4"]
+    # - ["CH_4"]
+  # Optional per-joint speed override (deg/s)
+  joint_speed_dps:
+    CH_0: 60.0
+    CH_1: 80.0
+    CH_2: 90.0
+    CH_3: 90.0
+    CH_4: 140.0
+  # CH_5 gripper angles
+  gripper_open_angle: 80.0
+  gripper_close_angle: 112.0
+  gripper_release_angle: 80.0
+
+voice_poll:
+  enabled: true
+  url: "https://atin-aitech.com:60443/voice/api/voice/poll"
+  consumer: "processor"
+  wait_s: 20
+  interval_s: 0.5

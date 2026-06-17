@@ -1,0 +1,57 @@
+hardware:
+  bus: 7
+  address: 64
+  frequency: 50
+  use_mock: false
+joints:
+  CH_0:
+    channel: 4
+    min_angle: 92.0
+    max_angle: 142.0
+    min_pulse: 500
+    max_pulse: 2500
+    actuation_range: 180
+    layout:
+      enabled: true
+      start_angle: 92.0
+      done_angle: 142.0
+  CH_1:
+    channel: 7
+    min_angle: 49.0
+    max_angle: 115.0
+    layout:
+      enabled: true
+      start_angle: 49.0
+      done_angle: 115.0
+  CH_2:
+    channel: 8
+    min_angle: 0.0
+    max_angle: 80.0
+    layout:
+      enabled: true
+      start_angle: 0.0
+      done_angle: 80.0
+  CH_3:
+    channel: 12
+    min_angle: 10.0
+    max_angle: 60.0
+    layout:
+      enabled: true
+      start_angle: 10.0
+      done_angle: 60.0
+  CH_4:
+    channel: 11
+    min_angle: 81.0
+    max_angle: 112.0
+    layout:
+      enabled: true
+      start_angle: 81.0
+      done_angle: 112.0
+  CH_5:
+    channel: 15
+    min_angle: 89.0
+    max_angle: 149.0
+    layout:
+      enabled: true
+      start_angle: 89.0
+      done_angle: 149.0

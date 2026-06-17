@@ -1,0 +1,136 @@
+.poses-panel {
+  padding: 0 24px;
+}
+
+.panel-header {
+  margin-bottom: 20px;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.panel-desc {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.panel-desc code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-accent);
+  background: rgba(79, 109, 245, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.poses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.pose-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.4s var(--ease-out) both;
+}
+
+.pose-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pose-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pose-source {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-accent);
+  background: rgba(79, 109, 245, 0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+.pose-angles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pose-angle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+}
+
+.pose-joint-name {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.pose-angle-value {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pose-timestamp {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.pose-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pose-actions .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.empty-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .poses-panel {
+    padding: 0 16px;
+  }
+
+  .poses-grid {
+    grid-template-columns: 1fr;
+  }
+}

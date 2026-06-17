@@ -1,0 +1,8 @@
+# ROI 1 -> bottle_pose, ROI 2 -> mouse_pose. Khong fallback.
+rules:
+  - roi_code: roi_1
+    object_key: bottle
+    pose_name: bottle_pose
+  - roi_code: roi_2
+    object_key: mouse
+    pose_name: mouse_pose

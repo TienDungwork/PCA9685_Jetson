@@ -1,0 +1,72 @@
+resources/data/calibration.json
+docs/pose/
+docs/jetson_pca9685_servo/
+docs/harness-logs/
+docs/draft/
+backups/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/
+.venv/
+venv/
+ENV/
+env/
+DUY/
+
+# Node / frontend
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.next/
+.nuxt/
+.svelte-kit/
+coverage/
+*.tsbuildinfo
+
+# Logs / runtime / local env
+*.log
+logs/
+tmp/
+temp/
+.env
+.env.*
+!.env.example
+
+# ML models / weights
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.engine
+*.trt
+*.safetensors
+*.whl
+**/weights/
+
+# Common local outputs
+*.pid
+*.out

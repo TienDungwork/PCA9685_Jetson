@@ -1,0 +1,35 @@
+{
+  "joints": {
+    "CH_0": {
+      "angle": 92.0,
+      "released": false,
+      "source": "live"
+    },
+    "CH_1": {
+      "angle": 120.0,
+      "released": false,
+      "source": "live"
+    },
+    "CH_2": {
+      "angle": 148.0,
+      "released": false,
+      "source": "live"
+    },
+    "CH_3": {
+      "angle": 112.0,
+      "released": false,
+      "source": "live"
+    },
+    "CH_4": {
+      "angle": 115.0,
+      "released": false,
+      "source": "live"
+    },
+    "CH_5": {
+      "angle": 119.0,
+      "released": false,
+      "source": "live"
+    }
+  },
+  "updated_at": "2026-06-15T14:58:21.010408+00:00"
+}

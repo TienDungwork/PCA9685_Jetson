@@ -1,0 +1,44 @@
+# Vietnamese / English phrases mapped to detection object keys.
+# Longest phrase wins when multiple aliases match.
+objects:
+  bottle:
+    - bottle
+    - chai
+    - cai chai
+    - chai nuoc
+    - chai nhua
+    - chai thuy tinh
+    - chai thuoc
+    - lo thuoc
+    - lo thuoc cam
+    - lo thuoc xit
+    - lo thuoc nho giot
+    - hop thuoc
+    - binh nuoc
+    - binh nhua
+    - lon nuoc
+    - lon bia
+    - chai plastic
+    - chai do uong
+    - lo duoc pham
+    - lo my pham
+    - lo xit
+    - lo nho giot
+  cup:
+    - cup
+    - coc
+    - cai coc
+    - ly
+    - cai ly
+    - chen
+    - cai chen
+    - coc nuoc
+    - coc nhua
+    - coc thuy tinh
+    - ly nuoc
+    - ly nhua
+  mouse:
+    - mouse
+    - chuot
+    - chuot may tinh
+    - con chuot

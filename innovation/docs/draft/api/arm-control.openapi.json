@@ -1,0 +1,1207 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Jetson PCA9685 Servo API",
+    "version": "1.0.0",
+    "description": "HTTP API for AI agents to monitor and control a servo-based robotic arm over PCA9685."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Local backend server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "System"
+    },
+    {
+      "name": "Joints"
+    },
+    {
+      "name": "Profiles"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "Backend status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joints": {
+      "get": {
+        "tags": [
+          "Joints"
+        ],
+        "summary": "Get all joints state",
+        "responses": {
+          "200": {
+            "description": "Current joint state map",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JointsStateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joints/{joint_name}/move": {
+      "post": {
+        "tags": [
+          "Joints"
+        ],
+        "summary": "Move one joint",
+        "parameters": [
+          {
+            "name": "joint_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveJointRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Joint moved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoveJointResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown joint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Emergency stop active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joints/move": {
+      "post": {
+        "tags": [
+          "Joints"
+        ],
+        "summary": "Move multiple joints",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveManyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Applied joint angles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoveManyResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown joint in targets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Emergency stop active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joints/{joint_name}/release": {
+      "post": {
+        "tags": [
+          "Joints"
+        ],
+        "summary": "Release one joint PWM output",
+        "parameters": [
+          {
+            "name": "joint_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Joint released",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseJointResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown joint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "Emergency stop active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joints/{joint_name}/rename": {
+      "put": {
+        "tags": [
+          "Joints"
+        ],
+        "summary": "Rename one joint",
+        "parameters": [
+          {
+            "name": "joint_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameJointRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Joint renamed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RenameJointResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid new name",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown joint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/emergency/stop": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Activate emergency stop",
+        "responses": {
+          "200": {
+            "description": "Emergency stop activated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergencyActionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/emergency/reset": {
+      "post": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Clear emergency stop lock",
+        "responses": {
+          "200": {
+            "description": "Emergency stop reset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergencyActionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/layouts/{joint_name}": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "summary": "Save servo layout threshold for one joint",
+        "parameters": [
+          {
+            "name": "joint_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveLayoutRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Layout saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveLayoutResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid layout angles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown joint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/layouts/{joint_name}/enabled": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "summary": "Enable or disable saved layout threshold",
+        "parameters": [
+          {
+            "name": "joint_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LayoutToggleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Layout toggle updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaveLayoutResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown joint or missing layout",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joints/release-all": {
+      "post": {
+        "tags": [
+          "Joints"
+        ],
+        "summary": "Release all joints",
+        "responses": {
+          "200": {
+            "description": "All joints released",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseAllResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/joints/{joint_name}/sweep": {
+      "post": {
+        "tags": [
+          "Joints"
+        ],
+        "summary": "Sweep one joint in range and optionally save calibration",
+        "parameters": [
+          {
+            "name": "joint_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SweepRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sweep executed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SweepResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid sweep request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown joint",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profiles": {
+      "get": {
+        "tags": [
+          "Profiles"
+        ],
+        "summary": "Get saved poses and calibrations",
+        "responses": {
+          "200": {
+            "description": "All saved profiles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfilesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/poses": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "summary": "Save named pose",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePoseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pose saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavePoseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid joint names",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/poses/{name}/apply": {
+      "post": {
+        "tags": [
+          "Profiles"
+        ],
+        "summary": "Apply named pose",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "step_delay_ms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pose applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplyPoseResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pose not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/poses/{name}": {
+      "delete": {
+        "tags": [
+          "Profiles"
+        ],
+        "summary": "Delete named pose",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pose deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletePoseResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pose not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "backend": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "backend"
+        ]
+      },
+      "JointState": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "integer"
+          },
+          "min_angle": {
+            "type": "number"
+          },
+          "max_angle": {
+            "type": "number"
+          },
+          "min_pulse": {
+            "type": "integer"
+          },
+          "max_pulse": {
+            "type": "integer"
+          },
+          "actuation_range": {
+            "type": "integer"
+          },
+          "angle": {
+            "type": "number",
+            "nullable": true
+          },
+          "layout": {
+            "$ref": "#/components/schemas/Layout",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "channel",
+          "min_angle",
+          "max_angle",
+          "min_pulse",
+          "max_pulse",
+          "actuation_range",
+          "angle"
+        ]
+      },
+      "JointsStateResponse": {
+        "type": "object",
+        "properties": {
+          "backend": {
+            "type": "string"
+          },
+          "emergency_stopped": {
+            "type": "boolean"
+          },
+          "joints": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JointState"
+            }
+          }
+        },
+        "required": [
+          "backend",
+          "emergency_stopped",
+          "joints"
+        ]
+      },
+      "EmergencyActionResponse": {
+        "type": "object",
+        "properties": {
+          "emergency_stopped": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "emergency_stopped",
+          "message"
+        ]
+      },
+      "Layout": {
+        "type": "object",
+        "properties": {
+          "start_angle": {
+            "type": "number"
+          },
+          "done_angle": {
+            "type": "number"
+          },
+          "min_angle": {
+            "type": "number"
+          },
+          "max_angle": {
+            "type": "number"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "start_angle",
+          "done_angle",
+          "min_angle",
+          "max_angle",
+          "enabled",
+          "updated_at"
+        ]
+      },
+      "SaveLayoutRequest": {
+        "type": "object",
+        "properties": {
+          "start_angle": {
+            "type": "number"
+          },
+          "done_angle": {
+            "type": "number"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "start_angle",
+          "done_angle"
+        ]
+      },
+      "LayoutToggleRequest": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "SaveLayoutResponse": {
+        "type": "object",
+        "properties": {
+          "joint": {
+            "type": "string"
+          },
+          "layout": {
+            "$ref": "#/components/schemas/Layout"
+          }
+        },
+        "required": [
+          "joint",
+          "layout"
+        ]
+      },
+      "RenameJointRequest": {
+        "type": "object",
+        "properties": {
+          "new_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          }
+        },
+        "required": [
+          "new_name"
+        ]
+      },
+      "RenameJointResponse": {
+        "type": "object",
+        "properties": {
+          "old_name": {
+            "type": "string"
+          },
+          "new_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "old_name",
+          "new_name"
+        ]
+      },
+      "MoveJointRequest": {
+        "type": "object",
+        "properties": {
+          "angle": {
+            "type": "number",
+            "description": "Target angle in degrees"
+          }
+        },
+        "required": [
+          "angle"
+        ]
+      },
+      "MoveJointResponse": {
+        "type": "object",
+        "properties": {
+          "joint": {
+            "type": "string"
+          },
+          "applied_angle": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "joint",
+          "applied_angle"
+        ]
+      },
+      "MoveManyRequest": {
+        "type": "object",
+        "properties": {
+          "targets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Map of joint_name -> angle"
+          },
+          "step_delay_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000,
+            "default": 0
+          }
+        },
+        "required": [
+          "targets"
+        ]
+      },
+      "MoveManyResponse": {
+        "type": "object",
+        "properties": {
+          "applied": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "applied"
+        ]
+      },
+      "ReleaseJointResponse": {
+        "type": "object",
+        "properties": {
+          "joint": {
+            "type": "string"
+          },
+          "released": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "joint",
+          "released"
+        ]
+      },
+      "ReleaseAllResponse": {
+        "type": "object",
+        "properties": {
+          "released_all": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "released_all"
+        ]
+      },
+      "SweepRequest": {
+        "type": "object",
+        "properties": {
+          "start_angle": {
+            "type": "number"
+          },
+          "end_angle": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "default": 5.0
+          },
+          "hold_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000,
+            "default": 200
+          },
+          "save_as_calibration": {
+            "type": "boolean",
+            "default": true
+          },
+          "notes": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "start_angle",
+          "end_angle"
+        ]
+      },
+      "SweepResult": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "last_applied": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "last_applied"
+        ]
+      },
+      "Calibration": {
+        "type": "object",
+        "properties": {
+          "min_angle": {
+            "type": "number"
+          },
+          "max_angle": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "min_angle",
+          "max_angle",
+          "notes",
+          "updated_at"
+        ]
+      },
+      "SweepResponse": {
+        "type": "object",
+        "properties": {
+          "sweep": {
+            "$ref": "#/components/schemas/SweepResult"
+          },
+          "calibration_saved": {
+            "type": "boolean"
+          },
+          "calibration": {
+            "$ref": "#/components/schemas/Calibration"
+          }
+        },
+        "required": [
+          "sweep",
+          "calibration_saved"
+        ]
+      },
+      "SavePoseRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "angles": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "angles"
+        ]
+      },
+      "Pose": {
+        "type": "object",
+        "properties": {
+          "angles": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "angles",
+          "metadata",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "SavePoseResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "pose": {
+            "$ref": "#/components/schemas/Pose"
+          }
+        },
+        "required": [
+          "name",
+          "pose"
+        ]
+      },
+      "ApplyPoseResponse": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "applied": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "applied"
+        ]
+      },
+      "DeletePoseResponse": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "name"
+        ]
+      },
+      "ProfilesResponse": {
+        "type": "object",
+        "properties": {
+          "poses": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Pose"
+            }
+          },
+          "calibrations": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Calibration"
+            }
+          },
+          "layouts": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Layout"
+            }
+          }
+        },
+        "required": [
+          "poses",
+          "calibrations",
+          "layouts"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "detail": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "detail"
+        ]
+      }
+    }
+  }
+}
